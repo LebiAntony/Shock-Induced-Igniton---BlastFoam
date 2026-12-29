@@ -18,10 +18,6 @@ Two-stage blastFoam case. `Allrun` runs the inert flow to 0.2 ms, then switches 
 
 `Allrun` uses `numberOfSubdomains` in `system/decomposeParDict` (16). Set it to your core count first. Fields are written every 1 µs, which takes about 20 GB over the full run; raise `writeInterval` in `system/controlDict` to save space.
 
-## What to expect
-
-The inert shock heats the gas to only about 845 K, which is too cold to ignite within the domain by the zero-dimensional estimate. The case is a reference for the setup. For ignition, use a steeper wedge.
-
 ## Changing the wedge angle or mixture
 
 The wall is the bottom boundary and the flow comes in at the wedge angle, so a new angle needs no new mesh. This prints the values to enter in `0/U`, `0/H2`, `0/O2` and `0/N2`:
