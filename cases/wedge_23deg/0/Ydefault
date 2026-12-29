@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  9
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      binary;
+    class       volScalarField;
+    location    "0";
+    object      Ydefault;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0]; // Mass fraction
+
+internalField   uniform 0; // Default value in domain
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 0; // Ydefault may remain 0 at inlet for BlastFOAM
+    }
+
+    outflow
+    {
+        type            zeroGradient; // Let mass fraction adjust at exit
+    }
+
+    wallBottom
+    {
+        type            zeroGradient; // Inviscid wall, no flux
+    }
+
+    frontAndBack
+    {
+        type            empty; // 2D simulation
+    }
+}
+// ************************************************************************* //

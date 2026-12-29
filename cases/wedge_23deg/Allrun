@@ -1,0 +1,26 @@
+#!/bin/sh
+# Two-stage run: inert flow first, then restart with chemistry on.
+cd "${0%/*}" || exit 1
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+inertEnd=0.0002     # s, inert stage
+reactingEnd=0.0004  # s, reacting stage
+
+setStage()  # type, endTime
+{
+    sed -i "s/^type .*/type $1;/" constant/phaseProperties
+    sed -i "s/^endTime .*/endTime $2;/" system/controlDict
+}
+
+runApplication blockMesh
+runApplication setFields
+runApplication decomposePar
+
+setStage multicomponent $inertEnd
+runParallel -s inert blastFoam
+
+setStage reacting $reactingEnd
+runParallel -s reacting blastFoam
+
+runApplication reconstructPar
+setStage multicomponent $inertEnd

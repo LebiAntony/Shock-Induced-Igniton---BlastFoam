@@ -1,0 +1,4 @@
+wedge_deg,beta_inert_cfd_deg,beta_inert_analytical_deg,beta_reacting_cfd_deg,beta_reacting_li1994_deg,L_sdtoolbox_report_mm,L_cfd_mm,L_li1994_mm
+26,35.0,34.00,45.9,52,1.833,2.00,2.06
+29,38.74,37.90,48.6,57,0.585,1.60,1.00
+35,46.6,46.35,54.8,,0.124,0.40,0.27
